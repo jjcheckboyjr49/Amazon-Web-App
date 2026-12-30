@@ -4,14 +4,7 @@ Run:   python maple_market.py     then open http://localhost:8000
 Keys:  set EBAY_APP_ID and EBAY_CERT_ID (Sandbox or Production keyset).
        Without them the app shows sample items.
 """
-import streamlit as st
 
-st.title("My Phone App")
-
-name = st.text_input("Enter your name")
-
-if st.button("Submit"):
-    st.write(f"Hello, {name}!")
 import base64, json, os, time, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -332,5 +325,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("Open http://localhost:8000" + ("" if APP_ID and CERT_ID else "  (sample items: no eBay keys set)"))
-    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    port = int(os.environ.get("PORT", 8000))
+
+    print("Starting Maple Market...")
+
+    ThreadingHTTPServer(
+        ("0.0.0.0", port),
+        Handler
+    ).serve_forever()

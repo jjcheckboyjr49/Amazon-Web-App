@@ -4,6 +4,14 @@ Run:   python maple_market.py     then open http://localhost:8000
 Keys:  set EBAY_APP_ID and EBAY_CERT_ID (Sandbox or Production keyset).
        Without them the app shows sample items.
 """
+import streamlit as st
+
+st.title("My Phone App")
+
+name = st.text_input("Enter your name")
+
+if st.button("Submit"):
+    st.write(f"Hello, {name}!")
 import base64, json, os, time, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
